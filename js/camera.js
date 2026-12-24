@@ -19,7 +19,9 @@
   // the camera keeps moving after he has stopped, so the ending is timed: 1 is the moment he stops
   const at = (K, u) => u <= 1 ? K.finish.from + (K.finish.stop - K.finish.from) * u : K.finish.stop + (u - 1) * 14;
   function create(K) {
-    const keys = MOVES.map(([j, w, a, e, r]) => { const J = K.jumps[j], x = j === 'swap' ? K.swap.from + (K.swap.x - K.swap.from) * w : j === 'fin' ? at(K, w) : w === 'start' ? 0 : w === 'in' ? J.x - 6 : w === 'air' ? J.x + (J.last - J.x) * .5 : J.last + 6; return [x, a, e, r]; }), n = keys.length;
+    // a little different every take, but act one never swings far enough to give away the sea
+    const wob = (i, k) => K.seed ? Math.sin(K.seed * 1.7 + i * 12.9) * k : 0;
+    const keys = MOVES.map(([j, w, a, e, r], i) => { if (typeof j === 'number' && !(j === 0 && w === 'start')) { a += wob(i, 9); if (j < 6) a = Math.min(228, a); e = Math.max(3, e + wob(i + 40, 4)); r += wob(i + 80, 1); } const J = K.jumps[j], x = j === 'swap' ? K.swap.from + (K.swap.x - K.swap.from) * w : j === 'fin' ? at(K, w) : w === 'start' ? 0 : w === 'in' ? J.x - 6 : w === 'air' ? J.x + (J.last - J.x) * .5 : J.last + 6; return [x, a, e, r]; }), n = keys.length;
     // a smooth curve through the moments that never overshoots
     const slope = c => { const d = [], m = []; for (let i = 0; i < n - 1; i++) d.push((keys[i + 1][c] - keys[i][c]) / (keys[i + 1][0] - keys[i][0])); for (let i = 0; i < n; i++) m.push(i === 0 || i === n - 1 || d[i - 1] * d[i] <= 0 ? 0 : 2 / (1 / d[i - 1] + 1 / d[i])); return m; }, S = [0, slope(1), slope(2), slope(3)];
     return x => { let i = 0; while (i < n - 2 && keys[i + 1][0] < x) i++; const A = keys[i], B = keys[i + 1], h = B[0] - A[0], t = Math.max(0, Math.min(1, (x - A[0]) / h)), q = t * t, u = q * t; return [1, 2, 3].map(c => (2 * u - 3 * q + 1) * A[c] + (u - 2 * q + t) * h * S[c][i] + (3 * q - 2 * u) * B[c] + (u - q) * h * S[c][i + 1]); };

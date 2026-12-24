@@ -7,14 +7,18 @@
     { v: 14, lip: 35, t: 1.65, name: 'Golden Gap' }, { v: 14, lip: 35, t: 1.7, name: 'Twin One' }, { v: 14, lip: 35, t: 1.7, name: 'Twin Two' }, { v: 14.5, lip: 37, t: 1.8, name: 'Sea Breeze' },
     { v: 13.5, lip: 31, t: 1.5, name: 'Quick Hit' }, { v: 15, lip: 39, t: 1.95, name: 'Pelican' }, { v: 15, lip: 38, t: 1.95, name: 'Last Light' }, { v: 17, lip: 43, t: 2.5, name: 'The One', deep: 1, big: true }
   ];
-  const bend = x => Math.sin(x * .0165 + .4) * 15 + Math.sin(x * .0071 + 1.2) * 17, turn = x => Math.atan2(bend(x + .5) - bend(x - .5), 1);
-  function build() {
+  // seed: every take gets its own version of the ridge. 0 is the original, exactly as listed above
+  // tune: what coach.js has noticed. ease (0 to 1) gives a jump more hang time, wild (about .6 to 1.5) is how much it's allowed to change
+  function build(seed = 0, tune = {}) {
+    let r = (seed * 48271 + 7) % 2147483647; const vary = k => { if (!seed) return 0; r = (r * 16807) % 2147483647; return (r / 2147483647 * 2 - 1) * k; }; for (let i = 0; i < 4; i++) vary(1);
+    const w1 = vary(.32), w2 = vary(.3), s1 = 1 + vary(.12), s2 = 1 + vary(.12), bend = x => Math.sin(x * .0165 + .4 + w1) * 15 * s1 + Math.sin(x * .0071 + 1.2 + w2) * 17 * s2, turn = x => Math.atan2(bend(x + .5) - bend(x - .5), 1);
+    const LINE = JUMPS.map((J, i) => { const k = (tune.wild || [])[i] || 1, e = (tune.ease || [])[i] || 0; return Object.assign({}, J, { v: J.v * (1 + vary(.035) * k - .02 * e), lip: J.lip + vary(2.2) * k, t: J.t * (1 + vary(.05) * k + .08 * e), run: Math.max(-4, vary(5) * k + 1) * (seed ? 1 : 0) }); });
     const P = [[0, 0]]; let x = 0, y = 0; const to = (a, b) => { P.push([x = a, y = b]); };
     const line = (len, a) => { for (let s = 0; s < len; s += .5) to(x + Math.cos(a) * .5, y + Math.sin(a) * .5); };
     const arc = (a, b, R) => { const n = Math.max(2, Math.ceil(Math.abs(b - a) * R / .4)); for (let i = 1; i <= n; i++) { const q = a + (b - a) * (i - .5) / n, d = Math.abs(b - a) * R / n; to(x + Math.cos(q) * d, y + Math.sin(q) * d); } };
     const jumps = []; let swap = null; line(26, SLOPE);
-    for (const J of JUMPS) {
-      const a = J.lip * RAD; line(J.big ? 26 : 13, SLOPE); arc(SLOPE, a, 9); const lx = x, ly = y, lazy = J.v * .9, vx = lazy * Math.cos(a), vy = lazy * Math.sin(a), X = lx + vx * J.t, Y = ly + vy * J.t - G / 2 * J.t * J.t, phi = Math.atan2(vy - G * J.t, vx) * .74, back = 2.6, kx = X - back, ky = Y - Math.tan(phi) * back;
+    for (const J of LINE) {
+      const a = J.lip * RAD; line((J.big ? 26 : 13) + J.run, SLOPE); arc(SLOPE, a, 9); const lx = x, ly = y, lazy = J.v * .9, vx = lazy * Math.cos(a), vy = lazy * Math.sin(a), X = lx + vx * J.t, Y = ly + vy * J.t - G / 2 * J.t * J.t, phi = Math.atan2(vy - G * J.t, vx) * .74, back = 2.6, kx = X - back, ky = Y - Math.tan(phi) * back;
       // a lazy takeoff just reaches the landing; a good pop sails further down it. Now drop off the back of the lip, across the gap, up to the top of the landing
       const dip = Math.min(ly, ky) - (J.deep ? 3 : 1.7), wide = kx - lx; to(lx + .5, ly - .35); to(lx + 1.5, ly - 1.3); for (let i = 1; i < 12; i++) { const f = i / 12, e = f * f * (3 - 2 * f), px = lx + 1.5 + (wide - 1.5) * f, top = ly - 1.3 + (ky - ly + 1.3) * e; to(px, top + (dip - top) * Math.sin(f * Math.PI) * .75); } to(kx, ky);
       jumps.push(Object.assign({ x: lx, y: ly, a, kx, land: X, phi }, J)); { // the landing is long enough for a perfect pop at a sensible speed. Come in too hot and you'll sail past it
@@ -27,7 +31,7 @@
     // the natural hillside under the dirt: never above the trail
     const lo = new Float64Array(n + 1), base = new Float64Array(n + 1), W = 44; for (let i = 0; i <= n; i++) { let m = 1e9; for (let k = -W; k <= W; k += 2) m = Math.min(m, h[Math.max(0, Math.min(n, i + k))]); lo[i] = m; } for (let i = 0; i <= n; i++) { let t = 0, c = 0; for (let k = -W; k <= W; k += 2) { t += lo[Math.max(0, Math.min(n, i + k))]; c++; } base[i] = Math.min(h[i], t / c); }
     const at = arr => q => { const f = Math.max(0, Math.min(n - 1.001, q / DX)), i = Math.floor(f); return arr[i] + (arr[i + 1] - arr[i]) * (f - i); }, H = at(h);
-    return { L, finish, bend, turn, swap, end: finish.stop, jumps, h: H, base: at(base), slope: q => Math.atan2(H(q + .3) - H(q - .3), .6), G };
+    return { seed, L, finish, bend, turn, swap, end: finish.stop, jumps, h: H, base: at(base), slope: q => Math.atan2(H(q + .3) - H(q - .3), .6), G };
   }
   window.Course = { build, POP };
 })();
