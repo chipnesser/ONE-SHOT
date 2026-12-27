@@ -12,7 +12,7 @@ A mountain bike trick run: twelve jumps, one bike swap, one take. By Chip and Mi
 - `js/course.js` the jumps. Change the list at the top to change the run.
 - `js/ride.js` the rules and scoring, with no graphics. `COMBOS` is the list of named mixes that pay extra
 - `js/coach.js` the director: remembers how you ride on this device, asks for something new, and tunes the next hill
-- `js/board.js` the leaderboard. It stays on the device until `ONLINE` has an address; `server/` is the shared version (not switched on)
+- `js/board.js` the leaderboard. It keeps this device's scores and shares them through a small Cloudflare server, `one-shot-board` (code in `server/`)
 - `js/rider.js` the bike and rider, `js/scene.js` the hillside, `js/sound.js` sounds and music
 - `js/camera.js` the camera moves, one line per moment
 - `js/quality.js` turns the graphics up or down to suit the device, `js/looks.js` the extras it switches on

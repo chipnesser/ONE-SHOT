@@ -22,7 +22,7 @@ export class Board extends DurableObject {
   async top() { return { top: (await this.list()).slice(0, 25) }; }
   async score(b, ip) {
     const n = String(b.n || ''), s = whole(b.s, MOST + 1), k = String(b.k || '').replace(/[^\w +'-]/g, '').slice(0, 60); if (!/^[A-Z]{3}$/.test(n) || s < 1 || s > MOST) return { no: 'bad', ...(await this.top()) }; if (this.busy('s', ip, 4000)) return null;
-    const t = await this.list(); t.push({ n: RUDE.includes(n) ? 'COW' : n, s, k }); t.sort((a, c) => c.s - a.s); await this.ctx.storage.put('top', t.slice(0, 100)); return this.top();
+    const t = await this.list(); if (t.some(e => e.s === s && e.k === k && (e.n === n || e.n === 'COW'))) return this.top(); t.push({ n: RUDE.includes(n) ? 'COW' : n, s, k }); t.sort((a, c) => c.s - a.s); await this.ctx.storage.put('top', t.slice(0, 100)); return this.top();
   }
   async run(b, ip) {
     if (this.busy('r', ip, 2000)) return null; const H = (await this.ctx.storage.get('habits')) || { runs: 0, finished: 0, falls: Array(12).fill(0), tricks: {}, pops: {} }; H.runs++; const out = whole(b.out, 12); if (out === 12) H.finished++; else H.falls[out]++;
