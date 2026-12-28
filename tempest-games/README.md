@@ -1,0 +1,21 @@
+# Tempest flying games
+
+Two games on one small engine. By Chip and Miles. Nothing to install.
+
+- **The Fish Run** (`fish-run/`): fly an old Catalina from the cockpit. Five jumps, fifteen kinds of fish, sky pirate cats, silent-movie docks.
+- **Gulp!** (`pelican/`): dive for fish, feed the chicks, dodge the eagle.
+
+Fly by tilting the phone, dragging a thumb, or the arrow keys. Tap or Space fires the lemons, or dives.
+
+| Want to change | Look in |
+|---|---|
+| The menu, the route, what you meet on each jump, the dock jokes | `fish-run/places.js`, the `STOPS` list at the top |
+| How the plane or the pelican handles, and what things cost | `FEEL` and `COST` at the top of each `game.js` |
+| The cockpit | `fish-run/cockpit.js` |
+| Cats, pterodactyl, volcanoes, canyons | `fish-run/cast.js` |
+| Animals | `shared/critters.js` |
+| Sea, sky and the colour of each place | `shared/sea.js` |
+| Tilt and touch | `shared/input.js` |
+| The songs | `tools/songs.py` writes `audio/` |
+
+The leaderboards stay on each device for now.
