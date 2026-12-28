@@ -21,3 +21,7 @@ Fly by tilting the phone, dragging a thumb, or the arrow keys. Tap or Space fire
 | Which games the QR code can land on | `play/index.html` |
 
 Each game has its own shared leaderboard on a small Cloudflare server, `tempest-board` (code in `server/`). It also counts plays: see /plays on that address.
+
+## House look
+
+Both games share `shared/ink.js` (pen line, hatching) and `shared/base.css` (cream paper, Georgia, wobbly boxes), matching Tempest Tales and Mollusk Melee. Cream is #faf2df, ink is #1d1a16.
