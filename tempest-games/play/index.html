@@ -1,11 +1,12 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A game from Tempest</title><style>body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#1d3a56;color:#f6ecd6;font:700 20px/1.5 system-ui,sans-serif;text-align:center}a{color:#ffc14a}</style></head><body><p id="p">Picking you a game…</p>
 <script>
-// The QR code lands here and gets sent to a game at random, never the same one twice in a row.
+// A preview of the QR code (the real one is tales/card/ in THAR-BE-PIRATES). You get sent to a game at random, never the same one twice in a row.
 // To add a game, add a line. weight: 2 comes up twice as often as 1.
 const GAMES = [
-  { name: 'The Fish Run', url: '../fish-run/', weight: 1 },
-  { name: 'Gulp!', url: '../pelican/', weight: 1 },
-  { name: 'One Shot', url: '../../', weight: 1 }
+  { name: 'Tempest Tales', url: 'https://pirates.tempestoysterbar.com/tales/', weight: 1 },
+  { name: 'Mollusk Melee', url: 'https://pirates.tempestoysterbar.com/melee/', weight: 1 },
+  { name: 'Sky Pirates', url: '../fish-run/', weight: 1 },
+  { name: 'Gulp!', url: '../pelican/', weight: 1 }
 ];
 let last = ''; try { last = localStorage.getItem('tempest-last') || ''; } catch (e) {}
 const pool = GAMES.filter(g => g.name !== last || GAMES.length === 1); let n = Math.random() * pool.reduce((s, g) => s + g.weight, 0), pick = pool[pool.length - 1]; for (const g of pool) if ((n -= g.weight) < 0) { pick = g; break; }
