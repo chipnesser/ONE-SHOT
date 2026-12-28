@@ -5,8 +5,8 @@
 const GAMES = [
   { name: 'Tempest Tales', url: 'https://pirates.tempestoysterbar.com/tales/', weight: 1 },
   { name: 'Mollusk Melee', url: 'https://pirates.tempestoysterbar.com/melee/', weight: 1 },
-  { name: 'Sky Pirates', url: '../fish-run/', weight: 1 },
-  { name: 'Gulp!', url: '../pelican/', weight: 1 }
+  { name: 'Sky Pirates', url: 'https://pirates.tempestoysterbar.com/sky/', weight: 1 },
+  { name: 'Gulp!', url: 'https://pirates.tempestoysterbar.com/pelican/', weight: 1 }
 ];
 let last = ''; try { last = localStorage.getItem('tempest-last') || ''; } catch (e) {}
 const pool = GAMES.filter(g => g.name !== last || GAMES.length === 1); let n = Math.random() * pool.reduce((s, g) => s + g.weight, 0), pick = pool[pool.length - 1]; for (const g of pool) if ((n -= g.weight) < 0) { pick = g; break; }
