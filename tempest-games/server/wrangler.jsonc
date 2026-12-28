@@ -1,0 +1,2 @@
+{ "name": "tempest-board", "main": "worker.js", "compatibility_date": "2026-01-01",
+  "durable_objects": { "bindings": [{ "name": "BOARDS", "class_name": "Boards" }] }, "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Boards"] }] }

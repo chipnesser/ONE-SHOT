@@ -18,4 +18,6 @@ Fly by tilting the phone, dragging a thumb, or the arrow keys. Tap or Space fire
 | Tilt and touch | `shared/input.js` |
 | The songs | `tools/songs.py` writes `audio/` |
 
-The leaderboards stay on each device for now.
+| Which games the QR code can land on | `play/index.html` |
+
+Each game has its own shared leaderboard on a small Cloudflare server, `tempest-board` (code in `server/`). It also counts plays: see /plays on that address.
