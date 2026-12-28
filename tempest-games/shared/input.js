@@ -27,7 +27,7 @@
   const curve = (v, dead, full) => { const m = Math.max(0, Math.abs(v) - dead) / (full - dead); return Math.sign(v) * Math.min(1, Math.pow(m, 1.12)); };
   window.Input = {
     tilt, asks, enable, disable, pad, handheld: apple || /Android/.test(navigator.userAgent) || matchMedia('(pointer: coarse)').matches,
-    set hot(v) { hot = v; taps = 0; if (!v) { drag = null; fires.clear(); firing = 0; keys.fire = 0; } }, set flipY(v) { flipY = v; }, get held() { return hot && (firing > 0 || !!keys.fire); }, get dragging() { return !!drag && drag.far > 10; },
+    set hot(v) { hot = v; taps = 0; if (!v) { drag = null; fires.clear(); firing = 0; keys.fire = 0; } }, set flipY(v) { flipY = v; }, get touching() { return hot && (firing > 0 || !!drag || !!keys.fire); }, get held() { return hot && (firing > 0 || !!keys.fire); }, get dragging() { return !!drag && drag.far > 10; },
     level() { if (tilt.on) tilt.level = tilt.pitch; }, tap() { const t = taps > 0; taps = 0; return t; },
     read() { const kx = (keys.right || 0) - (keys.left || 0), ky = (keys.up || 0) - (keys.down || 0); let x = kx, y = ky; if (!kx && !ky) { if (drag && drag.far > 10) { x = drag.x; y = drag.y; } else if (tilt.on) { x = curve(tilt.lean, 1.5, 24); y = -curve(wrap(tilt.pitch - tilt.level), 2, 20); if (flipY) y = -y; } } return { x, y }; }
   };

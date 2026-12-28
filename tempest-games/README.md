@@ -2,10 +2,10 @@
 
 Two games on one small engine. By Chip and Miles. Nothing to install.
 
-- **The Fish Run** (`fish-run/`): fly an old Catalina from the cockpit. Five jumps, fifteen kinds of fish, sky pirate cats, silent-movie docks.
+- **The Fish Run** (`fish-run/`): fly an old Catalina from the cockpit. Eight waters: each run flies four of them and finishes on Lake Monona, or fly the whole menu in nine jumps. Throttle, pull up, land in the ring, drift to the dock. Sky pirate cats, silent-movie docks.
 - **Gulp!** (`pelican/`): dive for fish, feed the chicks, dodge the eagle.
 
-Fly by tilting the phone, dragging a thumb, or the arrow keys. Tap or Space fires the lemons, or dives.
+Fly by tilting the phone, dragging a thumb, or the arrow keys. Tap or Space fires the lemons, or dives. On the water, hold for throttle.
 
 | Want to change | Look in |
 |---|---|
