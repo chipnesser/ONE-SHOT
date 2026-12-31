@@ -9,6 +9,8 @@ Now: a test hill (three berms, two jumps, two side hits). Get the steering, slid
 3. **Rampage.** Style points, pick your own line. Model: Red Bull Rampage 2013, Virgin, Utah, with its 72-foot canyon gap. The most watched of the lot.
 4. **The long ride.** Adventure, no clock. Model: The Whole Enchilada, Moab. 26.5 miles and 7,000 feet down, from alpine forest to desert to the Colorado River. Break it into chapters that save.
 
-Miles's favorite: Pork Chop at Quarry Ridge, Fitchburg. It has an easier (blue) side and a harder one. Good first real course: short, local, and he can say if it's right. Needs his notes or a video.
+**Built: Pork Chop** (`porkchop.js`, first version Dec 31, 2026). Length and drop are the real numbers. Bends and jump order were read off ride videos. Needs Miles's corrections.
+
+Miles's favorite: Pork Chop at Quarry Ridge, Fitchburg. It has an easier (blue) side and a harder one.
 
 Order: test hill feel, Pork Chop, downhill, slalom, Rampage, long ride. Only show a door once it's built.

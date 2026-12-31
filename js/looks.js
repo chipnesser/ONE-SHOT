@@ -15,6 +15,6 @@
     scene.traverse(o => { if (o.name === 'blob') o.visible = !on; if (!o.isMesh) return; const m = [].concat(o.material)[0]; if (m.isMeshLambertMaterial && !m.transparent) { o.receiveShadow = o !== place.blades; o.castShadow = (!o.userData.flat || L.sh > 1024) && o !== place.blades; if (o.userData.flat) m.shadowSide = THREE.FrontSide; } for (const q of [].concat(o.material)) q.needsUpdate = true; });
   }
   // keep the shadow area on the rider, moving in whole steps so edges don't crawl
-  const D = new THREE.Vector3(); function follow(place, x, y, z) { const s = place.sun; D.copy(s.position).normalize(); if (!s.castShadow) return; const g = Quality.now.reach * 2 / Quality.now.sh * 6, q = v => Math.round(v / g) * g; s.target.position.set(q(x), q(y), q(z)); s.position.copy(s.target.position).addScaledVector(D, 170); s.target.updateMatrixWorld(); }
+  const D = new THREE.Vector3(); function follow(place, x, y, z) { const s = place.sun; D.copy(s.position).normalize(); if (!s.castShadow) { s.target.position.set(0, 0, 0); s.target.updateMatrixWorld(); return; } const g = Quality.now.reach * 2 / Quality.now.sh * 6, q = v => Math.round(v / g) * g; s.target.position.set(q(x), q(y), q(z)); s.position.copy(s.target.position).addScaledVector(D, 170); s.target.updateMatrixWorld(); }
   window.Looks = { grain, apply, follow };
 })();

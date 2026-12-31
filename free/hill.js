@@ -25,5 +25,5 @@
   function ground(x, z, y = 1e9) { const g = dirt(x, z), R = ramp(x, z); if (!R) return g; const top = g + rise(R, x); return y > top - .5 ? top : g; }
   // trees, well off the trail and never in front of a ramp
   let r = 7; const rnd = () => (r = r * 16807 % 2147483647) / 2147483647, trees = []; while (trees.length < 150) { const x = 10 + rnd() * (END - 10), z = (rnd() - .5) * 120, d = Math.abs(z - trail(x)); if (d < 11 || RAMPS.some(R => x > R.x - 25 && x < R.x + R.len + 34 && Math.abs(z - R.z) < 5) || trees.some(t => Math.hypot(t.x - x, t.z - z) < 4)) continue; trees.push({ x, z, s: .8 + rnd() * .7 }); }
-  window.Hill = { END, RAMPS, trees, trail, lean, curve, dirt, ground, ramp, rise, ease, clamp };
+  window.Hills = Object.assign(window.Hills || {}, { test: { id: 'test', name: 'Test hill', lost: (x, z) => Math.abs(z) > 62 || x < -6, END, RAMPS, trees, trail, lean, curve, dirt, ground, ramp, rise, ease, clamp } });
 })();

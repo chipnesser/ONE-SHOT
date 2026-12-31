@@ -29,7 +29,7 @@
       let turn = u * tight * steer * (1 + FEEL.swing * brake); if (Math.abs(sa) > .75 && Math.sign(turn) === -Math.sign(sa)) turn *= Math.max(0, 1 - (Math.abs(sa) - .75) / .45); turn += sa * 3.4 * (1 - .8 * Math.abs(steer)); B.yaw += (turn - B.yaw) * Math.min(1, dt * 9); B.h += B.yaw * dt;
       const hold = G * (FEEL.grip * (1 - FEEL.loose * brake) + 1.5 * into) * clamp(B.load, .4, 1.6); w -= clamp(w * 10, -hold, hold) * dt; B.slip = sa; B.slide = clamp((Math.abs(w) - .9) / 3, 0, 1); u *= 1 - Math.min(.7, Math.abs(sa)) * .38 * dt;
       // pumping: squat while the ground is pushing up at you, let go, and it gives you speed. On a ramp, or on the flat, you hop instead
-      const R = Hill.ramp(B.x, B.z), onRamp = R && B.y > Hill.dirt(B.x, B.z) + .05; if (I.pump) B.charge = Math.min(1, B.charge + Math.max(0, B.load - 1.12) * dt * 2.4);
+      const R = Hill.ramp(B.x, B.z), onRamp = (R && B.y > Hill.dirt(B.x, B.z) + .05) || (Hill.lip && Hill.lip(B.x, B.z)); if (I.pump) B.charge = Math.min(1, B.charge + Math.max(0, B.load - 1.12) * dt * 2.4);
       let hop = 0; if (let_go) { const legs = B.held < .3 ? .35 + B.held / .3 * .65 : B.held < 1.2 ? 1 : Math.max(.3, 1 - (B.held - 1.2)); if (onRamp) hop = FEEL.hop + FEEL.pop * legs; else if (B.charge > .22) { u += FEEL.pump * B.charge; ev.push(['pump', B.charge]); } else hop = FEEL.hop + .9 * legs; B.held = 0; B.charge = 0; }
       const away = up > .045 ? up : 0; for (let i = 0; i < 3; i++) v[i] = f[i] * u + r[i] * w + n[i] * (away + hop); B.speed = u;
       B.x += v[0] * dt; B.y += v[1] * dt; B.z += v[2] * dt; const g = Hill.ground(B.x, B.z, B.y + .3), gap = B.y - g; if (hop || away || gap > .14) { B.air = true; B.airT = 0; B.did = []; B.trick = null; B.spun = 0; B.hang = hangtime(B); ev.push(['off', hop, onRamp]); } else B.y = g;
@@ -42,7 +42,7 @@
       const g = Hill.ground(B.x, B.z, B.y - v[1] * dt + .3); if (B.y <= g) land(B, g, ev);
     }
     if (Math.hypot(B.x - (B.wasX || 0), B.z - (B.wasZ || 0)) > 6) { B.wasX = B.x; B.wasZ = B.z; B.stall = 0; } else if (!brake) B.stall = (B.stall || 0) + dt; if (B.stall > 5) { B.safe = B.x + 14; crash(B, ev, 'Bogged down'); } // stuck in a dip: put him back on the trail just past it
-    const T = Hill.trees.find(t => Math.abs(t.x - B.x) < .6 && Math.abs(t.z - B.z) < .6 && B.y - Hill.dirt(t.x, t.z) < 3.2); if (T && Math.hypot(v[0], v[2]) > 2.5) crash(B, ev, 'Tree!'); else if (Math.abs(B.z) > 62 || B.x < -6) crash(B, ev, 'Lost the trail');
+    const T = Hill.trees.find(t => Math.abs(t.x - B.x) < .2 + (t.r || .4) && Math.abs(t.z - B.z) < .2 + (t.r || .4) && B.y - Hill.dirt(t.x, t.z) < 3.2); if (T && Math.hypot(v[0], v[2]) > 2.5) crash(B, ev, 'Tree!'); else if (Hill.lost(B.x, B.z)) crash(B, ev, 'Lost the trail');
     if (B.x > Hill.END && !B.over) { B.over = 'done'; ev.push(['done']); } return ev;
   }
   const crash = (B, ev, why) => { if (!B.over) { B.over = 'crash'; ev.push(['crash', why]); } };
@@ -52,6 +52,6 @@
     for (let i = 0; i < 3; i++) v[i] += n[i] * Math.max(0, hit); B.air = false; B.n = n; B.load = 1; const q = hit < 6 && Math.abs(sa) < .4 ? 2 : hit < 9 && Math.abs(sa) < .8 ? 1 : 0; ev.push(['land', q, B.did.slice(), B.airT, hit]); B.did = [];
   }
   // the computer rider follows the trail. Used for the title screen and as a test. brakeIn: slows for berms instead of trusting them
-  function auto(B, o = {}) { const L = 5 + Math.hypot(B.v[0], B.v[2]) * .55, x = B.x + L * .8, z = Hill.trail(x) + (o.wide || 0) * -Math.sign(Hill.curve(B.x + 3)) * Hill.ease(Math.abs(Hill.curve(B.x + 3)) / .04), a = wrap(Math.atan2(z - B.z, x - B.x) - B.h); return { steer: B.air ? 0 : clamp(a * 2.2, -1, 1), go: o.go == null ? .6 : o.go, pump: false, trick: null }; }
+  function auto(B, o = {}) { const L = 5 + Math.hypot(B.v[0], B.v[2]) * .55, x = B.x + L * .8, z = Hill.trail(x) + (o.off == null ? Hill.line ? Hill.line(x) : 0 : o.off * (Hill.line(x) / 1.5)) * Math.sqrt(1 + Hill.lean(x) ** 2) + (o.wide || 0) * -Math.sign(Hill.curve(B.x + 3)) * Hill.ease(Math.abs(Hill.curve(B.x + 3)) / .04), a = wrap(Math.atan2(z - B.z, x - B.x) - B.h); return { steer: B.air ? 0 : clamp(a * 2.2, -1, 1), go: o.go == null ? .6 : o.go, pump: false, trick: null }; }
   window.Bike = { create, step, auto, TRICKS, FEEL, wrap };
 })();

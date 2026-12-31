@@ -9,3 +9,4 @@
 #last:empty,#note:empty{display:none}#title .lead{max-width:22ch}
 .tl{font-size:20px}#hint{bottom:auto;top:calc(76px + var(--st));max-width:46vw}#call{left:50%;top:24%}
 @media(orientation:portrait){#pads .tricks{grid-template-columns:repeat(2,74px)}#hint{max-width:86vw}#speed{left:calc(24px + var(--sl))}}
+#title #head{font-size:clamp(60px,11vw,120px)}
