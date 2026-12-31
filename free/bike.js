@@ -41,7 +41,7 @@
       if (B.trick) { B.trick.p += dt / TRICKS[B.trick.id][1]; if (B.trick.p >= 1) { B.did.push(B.trick.id); ev.push(['did', B.trick.id]); B.trick = null; } } else if (I.trick && B.hang - B.airT > TRICKS[I.trick][1] * .6) { B.trick = { id: I.trick, p: 0 }; ev.push(['start', I.trick]); }
       const g = Hill.ground(B.x, B.z, B.y - v[1] * dt + .3); if (B.y <= g) land(B, g, ev);
     }
-    B.stall = !B.air && Math.abs(B.speed) < 1 && !brake ? (B.stall || 0) + dt : 0; if (B.stall > 2.5) { B.safe = B.x + 14; crash(B, ev, 'Bogged down'); } // stuck in a dip: put him back on the trail just past it
+    if (Math.hypot(B.x - (B.wasX || 0), B.z - (B.wasZ || 0)) > 6) { B.wasX = B.x; B.wasZ = B.z; B.stall = 0; } else if (!brake) B.stall = (B.stall || 0) + dt; if (B.stall > 5) { B.safe = B.x + 14; crash(B, ev, 'Bogged down'); } // stuck in a dip: put him back on the trail just past it
     const T = Hill.trees.find(t => Math.abs(t.x - B.x) < .6 && Math.abs(t.z - B.z) < .6 && B.y - Hill.dirt(t.x, t.z) < 3.2); if (T && Math.hypot(v[0], v[2]) > 2.5) crash(B, ev, 'Tree!'); else if (Math.abs(B.z) > 62 || B.x < -6) crash(B, ev, 'Lost the trail');
     if (B.x > Hill.END && !B.over) { B.over = 'done'; ev.push(['done']); } return ev;
   }
