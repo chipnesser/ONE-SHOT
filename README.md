@@ -9,7 +9,7 @@ A mountain bike trick run: twelve jumps, one bike swap, one take. By Chip and Mi
 | Tricks in the air | Whip, Bars, Superman, 360, No hands, Table | Z X C V B N |
 | Bike swap | Tap as he runs off the ledge | Space |
 
-- `js/course.js` the jumps. Change the list at the top to change the run.
+- `js/course.js` the jumps. `PIECES` is the list each take is dealt from: add a line to add a jump. `wood` makes it a built ramp, `R` is how long the ramp is
 - `js/ride.js` the rules and scoring, with no graphics. `COMBOS` is the list of named mixes that pay extra
 - `js/coach.js` the director: remembers how you ride on this device, asks for something new, and tunes the next hill
 - `js/board.js` the leaderboard. It keeps this device's scores and shares them through a small Cloudflare server, `one-shot-board` (code in `server/`)
@@ -20,6 +20,6 @@ A mountain bike trick run: twelve jumps, one bike swap, one take. By Chip and Mi
 - `js/main.js` buttons, slate, and putting it together
 - `js/input.js` tilt, shared with Miles Likes to Go Fast
 
-Every take builds a slightly different hill, sunset and eagle. Repeating a trick pays half, then a quarter, then a tenth. Doing the same thing on the same jump as last take pays less; something new there pays 30% more.
+Every take deals a new line: eleven different pieces, dirt and wood, big and small, with rollers and boardwalks between, then The One. The length, twelve jumps and bike swap never change. About 1 take in 15 has the Barn Burner, a giant wooden booter. All takes share one leaderboard; luck is part of it. The sunset and eagle change too. Repeating a trick pays half, then a quarter, then a tenth. Doing the same thing on the same jump as last take pays less; something new there pays 30% more.
 
 An original rider and hillside, inspired by one-take mountain bike film segments.

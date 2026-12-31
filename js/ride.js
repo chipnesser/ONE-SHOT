@@ -65,10 +65,10 @@
     R.pitch = wrap(R.pitch); R.air = false; R.v = Math.min(J.v * 1.12, Math.hypot(R.vx, R.vy) * Math.cos(Math.atan2(R.vy, R.vx) - a)); R.next++; R.did = []; R.w = 0; ev.push(['land', q, label, pts, tag, deep, { key: name, els, count, called, mix: mix && q ? mix.name : '', own: !!own }]);
   }
   // the computer rider: runs the title screen, and doubles as a test
-  const PLANS = [['bars'], ['F'], ['whip'], ['spin'], ['F', 'bars'], ['superman'], ['whip', 'bars'], ['F', 'whip'], ['spin'], ['f'], ['whip', 'superman'], ['F', 'F', 'superman']];
+  const SMALL = [['bars'], ['whip'], ['nohands'], ['bars']], MID = [['spin'], ['superman'], ['F'], ['table']], HUGE = [['F', 'bars'], ['whip', 'bars'], ['F'], ['f']];
   function auto(R) {
     const J = R.C.jumps[R.next], o = { hold: false, flip: 0, trick: null }; if (!J) return o; if (!R.air) { if (R.swap) { o.hold = R.swap.phase === 'run' && R.swap.p > .3; return o; } const s = (J.x - R.x) / Math.max(6, R.v); o.hold = s < .6 && s > .05; return o; }
-    const plan = PLANS[R.next % PLANS.length], turns = plan.filter(p => p === 'F' || p === 'f').length, dir = plan.includes('f') ? -1 : 1, tricks = plan.filter(p => TRICKS[p]); if (turns) { const turned = (R.pitch - J.a) * dir, need = turns * Math.PI * 2 - (dir > 0 ? J.a - J.phi : J.phi - J.a) - .75; if (turned < need) o.flip = dir; }
+    const plan = J.t > 2.3 ? ['F', 'F', 'superman'] : (J.t < 1.36 ? SMALL : J.t < 1.62 ? MID : HUGE)[R.next % 4], turns = plan.filter(p => p === 'F' || p === 'f').length, dir = plan.includes('f') ? -1 : 1, tricks = plan.filter(p => TRICKS[p]); if (turns) { const turned = (R.pitch - J.a) * dir, need = turns * Math.PI * 2 - (dir > 0 ? J.a - J.phi : J.phi - J.a) - .75; if (turned < need) o.flip = dir; }
     if (!R.trick && R.did.length < tricks.length && R.airT > .08) o.trick = tricks[R.did.length]; return o;
   }
   window.Ride = { COMBOS, legs, create, step, auto, TRICKS, FEEL, wrap };
