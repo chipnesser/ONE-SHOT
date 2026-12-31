@@ -18,7 +18,7 @@
   const size = J => J.t < 1.36 ? 0 : J.t < 1.62 ? 1 : 2, piece = id => PIECES.find(p => p.id === id), CLASSIC = PIECES.slice(0, 11).concat(ONE);
   // deal a take: easy ones first, a mix of small and big, wood and dirt, and never three alike in a row
   function deal(rnd) {
-    for (let go = 0; go < 400; go++) {
+    for (let go = 0; go < 5000; go++) {
       const bag = PIECES.slice(), out = []; while (out.length < 11) out.push(bag.splice(Math.floor(rnd() * bag.length), 1)[0]);
       const n = s => out.filter(J => size(J) === s).length, w = out.filter(J => J.wood).length;
       if (size(out[0]) || size(out[1]) > 1 || n(0) < 2 || n(0) > 4 || n(2) < 3 || n(2) > 5 || w < 4 || w > 6) continue;
