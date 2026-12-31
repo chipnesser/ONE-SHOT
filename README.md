@@ -23,3 +23,7 @@ A mountain bike trick run: twelve jumps, one bike swap, one take. By Chip and Mi
 Every take deals a new line: eleven different pieces, dirt and wood, big and small, with rollers and boardwalks between, then The One. The length, twelve jumps and bike swap never change. About 1 take in 15 has the Barn Burner, a giant wooden booter. All takes share one leaderboard; luck is part of it. The sunset and eagle change too. Repeating a trick pays half, then a quarter, then a tenth. Doing the same thing on the same jump as last take pays less; something new there pays 30% more.
 
 An original rider and hillside, inspired by one-take mountain bike film segments.
+
+## Free Ride (test)
+
+`free/` is a first-person version with real steering, not linked from the game yet. `hill.js` is the mountain, `bike.js` the handling (feel numbers at the top), `view.js` what you see, `main.js` the controls. The plan is in `free/PLAN.md`.

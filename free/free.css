@@ -1,0 +1,11 @@
+/* Free Ride: the speed slider, plus trick buttons three across. Everything else comes from the main style.css */
+#speed{position:fixed;left:calc(34px + var(--sl));bottom:calc(26px + var(--sb));width:84px;height:min(230px,58vh);border-radius:42px;background:linear-gradient(#ffc24a70,#1d151080 45%,#1d151080 55%,#e2521b90);border:2px solid #fbf3e2a0;touch-action:none}
+#speed::before{content:"";position:absolute;inset:-26px -60px -26px -34px}
+#speed i{position:absolute;left:14px;right:14px;top:50%;height:2px;background:#fbf3e280}
+#speed span{position:absolute;left:0;right:0;text-align:center;font-weight:700;font-size:15px;top:14px;pointer-events:none}#speed span+span{top:auto;bottom:14px}
+#speed b{position:absolute;left:7px;width:66px;height:66px;margin-top:-33px;border-radius:50%;background:var(--bone);box-shadow:0 2px 8px #1d151080;top:30%;pointer-events:none}#speed.brake b{background:var(--rust)}
+#pads .tricks{grid-template-columns:repeat(3,74px)}#pads .tricks button{height:62px;font-size:15px}
+#quit{position:fixed;top:calc(18px + var(--st));left:50%;transform:translateX(-50%);background:#1d15108c;color:var(--bone);font-size:15px;min-height:44px}
+#last:empty,#note:empty{display:none}#title .lead{max-width:22ch}
+.tl{font-size:20px}#hint{bottom:auto;top:calc(76px + var(--st));max-width:46vw}#call{left:50%;top:24%}
+@media(orientation:portrait){#pads .tricks{grid-template-columns:repeat(2,74px)}#hint{max-width:86vw}#speed{left:calc(24px + var(--sl))}}
