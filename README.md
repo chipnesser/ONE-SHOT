@@ -27,3 +27,7 @@ An original rider and hillside, inspired by one-take mountain bike film segments
 ## Free Ride (test)
 
 `free/` is a first-person version with real steering, not linked from the game yet. `hill.js` is the mountain, `bike.js` the handling (feel numbers at the top), `view.js` what you see, `main.js` the controls. The plan is in `free/PLAN.md`.
+
+## The opening
+
+Every take starts with him beside his white pickup, putting his helmet on, then dropping in. `GEAR` in `js/main.js` is how long that takes (1.5 seconds; a tap hurries it). The truck is in `js/scene.js`, the helmet move is the `gear` pose in `js/rider.js`.
